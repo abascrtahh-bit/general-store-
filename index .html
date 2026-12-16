@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Gmail</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kuning:#ffd23f; --merah:#ff3b2f; --biru:#00b4ff; --hitam:#111;
+  --putih:#fff; --krem:#fff6d0; --biru-muda:#e6f4ff;
+  --judul:"Bangers","Impact","Arial Narrow",sans-serif;
+  --isi:"Lexend","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--isi); color:var(--hitam);
+  background-color:var(--kuning);
+  background-image:radial-gradient(var(--hitam) 1.6px,transparent 1.8px);
+  background-size:26px 26px;
+  min-height:100vh; padding-bottom:110px;
+}
+.bar{
+  background:var(--merah); border-bottom:5px solid var(--hitam);
+  padding:16px 18px 12px;
+}
+.bar span{
+  font-family:var(--judul); font-size:27px; letter-spacing:1px; color:var(--putih);
+  font-style:italic; text-shadow:3px 3px 0 var(--hitam);
+  -webkit-text-stroke:1px var(--hitam);
+}
+
+/* ===== Teks berjalan ===== */
+.ticker{
+  background:var(--hitam); color:var(--putih); overflow:hidden; white-space:nowrap;
+  padding:14px 0; border-bottom:4px solid var(--hitam);
+}
+.ticker-track{display:flex; width:max-content; will-change:transform; animation:jalan 24s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-grup{display:inline-flex; align-items:center; flex-shrink:0}
+.ti{font-family:var(--isi); font-weight:500; font-size:16px; padding:0 22px}
+.titik{
+  width:14px; height:14px; border-radius:50%; background:var(--merah);
+  border:2px solid var(--putih); flex-shrink:0;
+}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+main{max-width:640px;margin:0 auto;padding:26px 16px}
+h1{
+  font-family:var(--judul); font-weight:400; font-size:clamp(36px,10.5vw,56px);
+  margin:0 0 16px; line-height:1; font-style:italic; letter-spacing:1px;
+  color:var(--putih); -webkit-text-stroke:2px var(--hitam);
+  text-shadow:4px 4px 0 var(--hitam);
+}
+.btn{
+  display:inline-block; font-family:var(--judul); font-style:italic; letter-spacing:1px;
+  font-size:19px; color:var(--hitam); border:3px solid var(--hitam); border-radius:13px;
+  padding:9px 17px; cursor:pointer; box-shadow:4px 4px 0 var(--hitam);
+  transition:transform .08s, box-shadow .08s; text-decoration:none;
+}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--hitam)}
+.btn:focus-visible,.chip:focus-visible,#kirim:focus-visible,#tutup:focus-visible{outline:3px solid var(--hitam);outline-offset:3px}
+.btn.biru{background:var(--biru)}
+.btn.kuning{background:var(--kuning);font-style:normal;font-size:16px;padding:8px 15px;box-shadow:4px 4px 0 var(--hitam)}
+.info{
+  background:var(--putih); border:3px solid var(--hitam); border-radius:18px;
+  box-shadow:4px 4px 0 var(--hitam); padding:13px 15px; margin:22px 0;
+  font-size:14.5px; line-height:1.8; font-weight:500;
+}
+.tag{
+  background:var(--kuning); border:2px solid var(--hitam); border-radius:7px;
+  padding:1px 7px; font-weight:500;
+}
+.kartu{
+  background:var(--putih); border:3px solid var(--hitam); border-radius:20px;
+  box-shadow:4px 4px 0 var(--hitam); padding:14px; margin-bottom:20px;
+}
+.alamat{
+  background:var(--biru-muda); border:3px dashed var(--hitam); border-radius:12px;
+  padding:10px 12px; font-size:15.5px; margin-bottom:13px; word-break:break-all;
+}
+.aksi{display:flex;flex-wrap:wrap;gap:10px}
+.btn.bukti{background:var(--biru);font-style:normal;font-size:16px;padding:8px 15px;box-shadow:4px 4px 0 var(--hitam)}
+.kosong{font-size:18px;font-weight:500}
+.toast{
+  position:fixed; left:50%; bottom:100px; transform:translateX(-50%) translateY(20px);
+  background:var(--hitam); color:var(--kuning); padding:10px 18px; border-radius:12px;
+  font-weight:700; opacity:0; pointer-events:none; transition:.2s; z-index:50;
+}
+.toast.tampil{opacity:1;transform:translateX(-50%)}
+
+/* ===== Chat ===== */
+#peluncur{
+  position:fixed; right:14px; bottom:14px; z-index:30; cursor:pointer;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+  font-family:var(--judul); font-style:normal; font-size:17px; letter-spacing:1px;
+  background:var(--putih); color:var(--hitam); border:3px solid var(--hitam);
+  border-radius:13px; padding:8px 15px; box-shadow:4px 4px 0 var(--hitam);
+}
+#jendela{
+  position:fixed; z-index:40; width:min(calc(100vw - 20px),270px);
+  right:10px; bottom:76px;
+  background:var(--putih); border:3px solid var(--hitam); border-radius:20px;
+  box-shadow:4px 4px 0 var(--hitam); overflow:hidden; display:none; flex-direction:column;
+  max-height:calc(100vh - 96px);
+}
+#jendela.buka{display:flex}
+#kepala{
+  background:var(--merah); padding:7px 12px; display:flex; justify-content:space-between;
+  align-items:center; border-bottom:3px solid var(--hitam); cursor:grab; touch-action:none;
+  user-select:none; -webkit-user-select:none;
+}
+#kepala b{
+  display:block; font-family:var(--judul); font-weight:400; font-style:normal;
+  font-size:17px; letter-spacing:1px; color:var(--putih); text-shadow:2px 2px 0 var(--hitam);
+}
+#kepala small{color:var(--kuning);font-size:10px;font-weight:500}
+#tutup{
+  width:28px;height:28px;border:2px solid var(--hitam);border-radius:8px;
+  background:var(--kuning);font-size:18px;font-weight:700;cursor:pointer;
+  box-shadow:2px 2px 0 var(--hitam);line-height:1;
+}
+#pesan{
+  background-color:var(--krem);
+  background-image:radial-gradient(#00000022 1.2px,transparent 1.4px);
+  background-size:20px 20px;
+  padding:10px; height:165px; overflow-y:auto;
+  display:flex; flex-direction:column; gap:12px;
+  border-bottom:3px dashed var(--hitam);
+}
+.gelembung{
+  max-width:94%; padding:9px 11px; border:2px solid var(--hitam); border-radius:14px;
+  background:var(--putih); box-shadow:2px 2px 0 var(--hitam);
+  font-size:11.5px; line-height:1.9; font-weight:800; letter-spacing:.2px;
+  white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal;
+}
+.gelembung .tautan{
+  cursor:pointer; display:block; width:fit-content; margin-top:8px; padding:6px 12px;
+  background:var(--kuning); color:var(--hitam); border:2px solid var(--hitam); border-radius:10px;
+  box-shadow:2px 2px 0 var(--hitam); font-family:var(--judul); font-weight:400; font-style:normal;
+  font-size:14px; letter-spacing:1px; text-decoration:none; line-height:1.4;
+}
+.gelembung img{display:block;max-width:100%;max-height:110px;margin-top:8px;border:2px solid var(--hitam);border-radius:8px}
+.gelembung.user{align-self:flex-end;background:var(--biru);font-weight:800}
+.cepat{display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px;border-bottom:3px solid var(--hitam)}
+.chip{
+  background:var(--biru);border:2px solid var(--hitam);border-radius:10px;padding:5px 9px;
+  font:800 10.5px var(--isi);cursor:pointer;box-shadow:2px 2px 0 var(--hitam);color:var(--hitam)
+}
+.chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--hitam)}
+.input{display:flex;gap:7px;padding:7px 10px}
+#teks{
+  flex:1;min-width:0;background:var(--krem);border:2px solid var(--hitam);border-radius:11px;
+  padding:7px 10px;font:500 12px var(--isi);
+}
+#kirim{
+  font-family:var(--judul);font-style:normal;font-size:16px;letter-spacing:1px;color:var(--putih);
+  background:var(--merah);border:2px solid var(--hitam);border-radius:11px;padding:0 15px;
+  cursor:pointer;box-shadow:2px 2px 0 var(--hitam);text-shadow:1px 1px 0 var(--hitam)
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><span>GENERAL GMAIL</span></div>
+
+<div class="ticker" aria-label="Layanan Gmail di General Gmail">
+  <div class="ticker-track">
+    <div class="ticker-grup">
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+    </div>
+    <div class="ticker-grup" aria-hidden="true">
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+      <span class="ti">Layanan Gmail di General Gmail</span><span class="titik"></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <h1>GENERAL GMAIL</h1>
+  <a class="btn biru" href="#daftar">LIHAT SEMUA GMAIL</a>
+
+  <div class="info">
+    <span class="tag">8 Gmail,</span> akan dibayar <span class="tag">7k</span>
+    dan, bisa lebih jika makin banyak Gmail yang bisa di-store.
+    <br>Setelah selesai general wajib kirim <span class=>SS</span> sebagai bukti.
+  </div>
+
+  <section id="daftar"></section>
+</main>
+
+<button id="peluncur" type="button" aria-label="Buka chat">CHAT DENGAN KAMI</button>
+
+<section id="jendela" role="dialog" aria-label="Asisten General Gmail">
+  <div id="kepala">
+    <div><b>ASISTEN GENERAL GMAIL</b><small>Membalas otomatis, 24 jam</small></div>
+    <button id="tutup" type="button" aria-label="Tutup chat">×</button>
+  </div>
+  <div id="pesan"></div>
+  <div class="cepat">
+    <button class="chip" type="button" data-q="Gmail yang tersedia sekarang">Gmail yang tersedia sekarang</button>
+    <button class="chip" type="button" data-q="Jam layanan">Jam layanan</button>
+    <button class="chip" type="button" data-q="Hubungi admin">Hubungi admin</button>
+  </div>
+  <div class="input">
+    <input id="teks" type="text" placeholder="Tulis pertanyaan…" autocomplete="off">
+    <button id="kirim" type="button">KIRIM</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<input id="berkas" type="file" accept="image/*" hidden>
+
+
+<script>
+/* ====== PENGATURAN ====== */
+const NOMOR_WA = "6285166035109";            // +62 851-6603-5109
+const GROQ_KEY = "";                          // isi API key Groq. Catatan: key di HTML bisa dilihat siapa saja
+const GROQ_MODEL = "llama-3.3-70b-versatile";
+const TELEGRAM_TOKEN = "";                    // opsional: token bot Telegram agar SS terkirim otomatis (token bisa dilihat siapa saja)
+const TELEGRAM_CHAT_ID = "";                  // opsional: ID chat Telegram admin penerima SS
+const DAFTAR_GMAIL = [
+  "fmwanogshslj26@gmail.com",
+  "fwoiujyikcxm62@gmail.com",
+  "zhubcdngaukk82@gmail.com",
+  "dmbvodlilcjw15@gmail.com",
+  "vxryhdnmchln67@gmail.com",
+  "dsleahlupdko801@gmail.com",
+  "odtjkwltlkmw224@gmail.com",
+  "gehdnqnhsrgr116@gmail.com",
+  "yjepodwwjwzl693@gmail.com",
+  "shwzxzeqpubb472@gmail.com"
+];
+const SYSTEM_PROMPT =
+  "Kamu asisten situs General Gmail. Kamu bebas menjawab pertanyaan apa saja dari pelanggan, seperti asisten AI pada umumnya (pengetahuan umum, saran, penjelasan, bantuan sehari-hari). Jawab ramah, jelas, dan ringkas, pakai bahasa pelanggan (default bahasa Indonesia). " +
+  "Info: 8 Gmail dibayar 7k, bisa lebih jika makin banyak Gmail yang bisa di-store. " +
+  "Daftar Gmail tersedia (tulis satu per baris, awali tiap baris dengan • ): " + DAFTAR_GMAIL.join(", ") + ". Layanan balasan otomatis 24 jam. " +
+  "Setelah selesai general pelanggan wajib mengirim screenshot (SS) Gmail yang sudah dibuat ke admin WhatsApp sebagai bukti. " +
+  "Untuk urusan pembayaran, transaksi, atau pembelian Gmail, arahkan pelanggan menghubungi admin lewat WhatsApp +62 851-6603-5109.";
+
+/* ====== DAFTAR GMAIL ====== */
+const daftar = document.getElementById("daftar");
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("tampil");setTimeout(()=>e.classList.remove("tampil"),1800)}
+let gmailBukti=null;
+const berkas=document.getElementById("berkas");
+berkas.addEventListener("change",async()=>{
+  const f=berkas.files&&berkas.files[0]; berkas.value="";
+  if(!f||!gmailBukti) return;
+  const g=gmailBukti;
+  const pesanBukti="Halo Admin *General Gmail*, saya sudah general Gmail berikut:\n\n\uD83D\uDCE7 *EMAIL:* "+g+"\n\nBerikut screenshot (SS) sebagai bukti telah general. \uD83D\uDCF8";
+  tampilkanChat();
+  const d=tambah("Screenshot untuk:\n• "+g);
+  const img=document.createElement("img"); img.alt="Screenshot";
+  try{img.src=URL.createObjectURL(f)}catch(_){}
+  d.appendChild(img);
+  if(TELEGRAM_TOKEN&&TELEGRAM_CHAT_ID){
+    const st=tambah("Mengirim screenshot…");
+    try{
+      const fd=new FormData();
+      fd.append("chat_id",TELEGRAM_CHAT_ID); fd.append("caption","Bukti general Gmail: "+g); fd.append("photo",f);
+      const r=await fetch("https://api.telegram.org/bot"+TELEGRAM_TOKEN+"/sendPhoto",{method:"POST",body:fd});
+      const j=await r.json();
+      if(j.ok){st.textContent="Screenshot terkirim ke admin. Terima kasih!"; return}
+    }catch(_){}
+    st.textContent="Gagal terkirim otomatis. Silakan kirim lewat tombol di bawah.";
+  }
+  const kirimWA=document.createElement("button");
+  kirimWA.type="button"; kirimWA.className="tautan"; kirimWA.textContent="KIRIM KE WHATSAPP";
+  kirimWA.addEventListener("click",async()=>{
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:pesanBukti}); return}
+    }catch(err){ if(err&&err.name==="AbortError") return; }
+    window.open(linkWA(pesanBukti),"_blank");
+    toast("Lampirkan screenshot di WhatsApp");
+  });
+  d.appendChild(kirimWA); pesan.scrollTop=pesan.scrollHeight;
+});
+
+function render(){
+  if(!DAFTAR_GMAIL.length){daftar.innerHTML='<div class="kartu kosong">Belum ada Gmail tersedia.</div>';return}
+  daftar.innerHTML = DAFTAR_GMAIL.map((g,i)=>`
+    <div class="kartu">
+      <div class="alamat">${g}</div>
+      <div class="aksi">
+        <button class="btn kuning" type="button" data-i="${i}">SALIN &amp; MULAI CHAT</button>
+        <button class="btn bukti" type="button" data-i="${i}" data-aksi="bukti">SUDAH GENERAL KIRIM SS</button>
+      </div>
+    </div>`).join("");
+}
+daftar.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-i]"); if(!b) return;
+  const g=DAFTAR_GMAIL[b.dataset.i];
+  if(b.dataset.aksi==="bukti"){
+    gmailBukti=g; berkas.click();
+    return;
+  }
+  try{await navigator.clipboard.writeText(g); toast("Tersalin")}catch(_){}
+  const pesanWA = "Halo Admin *General Gmail*, saya sudah memilih dan menyalin akun Gmail berikut:\n\n\uD83D\uDCE7 *EMAIL:* " + g;
+  const info="Kamu memilih Gmail:\n• "+g+"\n\nSudah disalin. Tekan tombol di bawah untuk lanjut ke WhatsApp admin.\n\nSetelah admin membalas dan kamu selesai general, tekan SUDAH GENERAL KIRIM SS pada Gmail ini untuk mengirim screenshot.";
+  tampilkanChat(); tambahAksi(info,"LANJUT KE WHATSAPP",linkWA(pesanWA));
+  riwayat.push({role:"assistant",content:info});
+});
+render();
+
+/* ====== CHAT ====== */
+const jendela=document.getElementById("jendela"), pesan=document.getElementById("pesan"),
+      teks=document.getElementById("teks"), peluncur=document.getElementById("peluncur");
+const riwayat=[];
+
+function tambah(isi,tipe){
+  const d=document.createElement("div"); d.className="gelembung "+(tipe||""); d.textContent=isi;
+  pesan.appendChild(d); pesan.scrollTop=pesan.scrollHeight; return d;
+}
+function tambahAksi(isi,label,url){
+  const d=tambah(isi);
+  const a=document.createElement("a");
+  a.className="tautan"; a.href=url; a.target="_blank"; a.rel="noopener"; a.textContent=label;
+  d.appendChild(a); pesan.scrollTop=pesan.scrollHeight; return d;
+}
+function linkWA(p){return "https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(p)}
+tambah("Halo, selamat datang! Ada yang bisa saya bantu?");
+
+function jawabLokal(q){
+  const s=q.toLowerCase();
+  if(s.includes("bukti")||s.includes("screenshot")||/\bss\b/.test(s))
+    return "Setelah selesai general kirim screenshot (SS) Gmail yang sudah dibuat ke WhatsApp admin +62 851-6603-5109 sebagai bukti. Tekan tombol SUDAH GENERAL KIRIM SS pada Gmail yang dipilih.";
+  if(s.includes("gmail")) return DAFTAR_GMAIL.length
+    ? "Gmail yang tersedia sekarang:\n• "+DAFTAR_GMAIL.join("\n• ")+"\n\n8 Gmail dibayar 7k, bisa lebih jika makin banyak."
+    : "Saat ini belum ada Gmail tersedia.";
+  if(s.includes("jam")||s.includes("layanan")) return "Balasan otomatis aktif 24 jam. Admin membalas di jam kerja.";
+  if(s.includes("admin")||s.includes("hubungi")||/\bwa\b/.test(s))
+    return "Hubungi admin lewat WhatsApp +62 851-6603-5109.";
+  if(s.includes("bayar")||s.includes("harga")||s.includes("7k")) return "8 Gmail dibayar 7k, dan bisa lebih jika makin banyak Gmail yang bisa di-store.";
+  return "Maaf, saat ini saya baru bisa menjawab soal Gmail, harga, dan jam layanan. Silakan pilih tombol di bawah atau hubungi admin lewat WhatsApp +62 851-6603-5109.";
+}
+
+async function kirim(q){
+  q=(q||"").trim(); if(!q) return;
+  tambah(q,"user"); teks.value=""; riwayat.push({role:"user",content:q});
+  if(/admin|hubungi|whatsapp|\bwa\b/i.test(q)){
+    const t="Hubungi admin lewat WhatsApp +62 851-6603-5109. Tekan tombol di bawah untuk lanjut.";
+    tambahAksi(t,"LANJUT KE WHATSAPP",linkWA("Halo, saya mau General Gmail, tolong kasih tutornya"));
+    riwayat.push({role:"assistant",content:t});
+    return;
+  }
+  const tunggu=tambah("…");
+  let jawab;
+  if(GROQ_KEY){
+    try{
+      const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
+        body:JSON.stringify({model:GROQ_MODEL,temperature:.6,max_tokens:600,
+          messages:[{role:"system",content:SYSTEM_PROMPT},...riwayat.slice(-10)]})
+      });
+      const j=await r.json();
+      jawab=j.choices?.[0]?.message?.content;
+    }catch(_){}
+  }
+  jawab = jawab || jawabLokal(q);
+  tunggu.textContent=jawab; riwayat.push({role:"assistant",content:jawab});
+  pesan.scrollTop=pesan.scrollHeight;
+}
+document.getElementById("kirim").addEventListener("click",()=>kirim(teks.value));
+teks.addEventListener("keydown",e=>{if(e.key==="Enter")kirim(teks.value)});
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>kirim(c.dataset.q)));
+
+function tampilkanChat(){jendela.classList.add("buka");peluncur.style.display="none"}
+function buka(){tampilkanChat();setTimeout(()=>teks.focus({preventScroll:true}),50)}
+function tutup(){jendela.classList.remove("buka");peluncur.style.display=""}
+document.getElementById("tutup").addEventListener("click",tutup);
+
+/* ====== GESER (drag) ====== */
+function bisaGeser(el,handle,onTap){
+  let sx,sy,ox,oy,gerak=false,aktif=false;
+  handle.addEventListener("pointerdown",e=>{
+    if(e.target.closest("#tutup")) return;
+    aktif=true;gerak=false;sx=e.clientX;sy=e.clientY;
+    const r=el.getBoundingClientRect();ox=r.left;oy=r.top;
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener("pointermove",e=>{
+    if(!aktif) return;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!gerak && Math.hypot(dx,dy)<8) return;
+    gerak=true;
+    const w=el.offsetWidth,h=el.offsetHeight;
+    const x=Math.min(Math.max(0,ox+dx),innerWidth-w), y=Math.min(Math.max(0,oy+dy),innerHeight-h);
+    el.style.left=x+"px";el.style.top=y+"px";el.style.right="auto";el.style.bottom="auto";
+  });
+  const selesai=()=>{
+    if(!aktif) return; aktif=false;
+    if(!gerak && onTap) onTap();
+  };
+  handle.addEventListener("pointerup",selesai);
+  handle.addEventListener("pointercancel",()=>{aktif=false});
+}
+bisaGeser(peluncur,peluncur,buka);
+bisaGeser(jendela,document.getElementById("kepala"));
+</script>
+</body>
+</html>
